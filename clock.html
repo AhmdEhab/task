@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Digital Clock</title>
+  <link rel="stylesheet" href="clock.css">
+</head>
+<body>
+
+  <div class="container">
+
+    <div class="clock">
+
+      <div class="box" id="hours">00</div>
+
+      <div class="dots">:</div>
+
+      <div class="box" id="minutes">00</div>
+
+      <div class="dots">:</div>
+
+      <div class="box" id="seconds">00</div>
+
+    </div>
+
+    <h1>RESPONSIVE DIGITAL CLOCK</h1>
+
+    <div class="bottom">
+      HTML, CSS & Javascript
+    </div>
+
+  </div>
+
+  <script>
+
+    function updateClock(){
+
+      let now = new Date();
+
+      let h = now.getHours();
+      let m = now.getMinutes();
+      let s = now.getSeconds();
+
+      h = h < 10 ? "0" + h : h;
+      m = m < 10 ? "0" + m : m;
+      s = s < 10 ? "0" + s : s;
+
+      document.getElementById("hours").innerHTML = h;
+      document.getElementById("minutes").innerHTML = m;
+      document.getElementById("seconds").innerHTML = s;
+
+    }
+
+    setInterval(updateClock,1000);
+
+    updateClock();
+
+  </script>
+
+</body>
+</html>
